@@ -1,0 +1,151 @@
+/* RESET Y BASE */
+body { 
+    margin: 0; 
+    overflow: hidden; 
+    background-color: #1a1a1a; /* Fondo oscuro por si acaso el gris de Threejs falla */
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+#canvas-container { 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh; 
+    z-index: 1; 
+}
+
+/* LAYOUT DE LA INTERFAZ */
+.ui-layer { 
+    position: relative; 
+    z-index: 10; 
+    pointer-events: none; /* Permite clickear el canvas 3D a través de los div vacíos */
+    height: 100vh; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: space-between; 
+}
+
+/* ELEMENTOS CON INTERACCIÓN */
+.modern-navbar, .modern-footer, .instructions { 
+    pointer-events: auto; 
+}
+
+/* --- ESTILOS GLASSMORPHISM (Efecto Cristal) --- */
+
+.modern-navbar {
+    background: rgba(25, 25, 30, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 20px;
+}
+
+.navbar-brand {
+    color: #ffffff !important;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-size: 1.2rem;
+}
+
+.modern-footer {
+    background: rgba(25, 25, 30, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: #a0a0a0;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.modern-footer strong {
+    color: #ffffff;
+}
+
+/* PANEL LATERAL DE CONTROLES */
+.modern-panel {
+    position: absolute; 
+    top: 90px; 
+    left: 30px;
+    width: 280px;
+    background: rgba(30, 30, 35, 0.75); 
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    color: #ffffff; 
+    padding: 20px; 
+    border-radius: 16px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.modern-panel:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
+}
+
+.panel-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #e0e0e0;
+}
+
+.panel-divider {
+    border-color: rgba(255, 255, 255, 0.15);
+    margin: 12px 0 16px 0;
+}
+
+/* ESTILOS DE LA LISTA DE TECLAS */
+.controls-list li {
+    padding: 8px 0;
+    display: flex;
+    align-items: center;
+    font-size: 0.95rem;
+    color: #cccccc;
+    transition: color 0.2s;
+}
+
+.controls-list li:hover {
+    color: #ffffff;
+}
+
+.key-badge {
+    background: linear-gradient(135deg, #4a4a55 0%, #2a2a35 100%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom-width: 3px;
+    color: #ffffff;
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 4px 12px;
+    border-radius: 6px;
+    margin-right: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    display: inline-block;
+    min-width: 35px;
+    text-align: center;
+}
+
+.active-key {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+    border-color: #3b8bfd;
+}
+
+/* REGLAS PARA EL LIL-GUI (La cajita de controles arriba a la derecha de Three.js) */
+.lil-gui {
+    --background-color: rgba(30, 30, 35, 0.8) !important;
+    --text-color: #eee !important;
+    --title-background-color: rgba(20, 20, 25, 0.9) !important;
+    --widget-color: rgba(60, 60, 70, 0.8) !important;
+    --hover-color: rgba(80, 80, 90, 0.9) !important;
+    --focus-color: #0d6efd !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    right: 20px !important;
+    top: 90px !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(10px) !important;
+}
